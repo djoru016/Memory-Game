@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memory Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- شاشة البداية -->
+    <div id="start-screen" class="screen active">
+      <div class="card start-card">
+        <div class="emoji">🧠</div>
+        <h1>Memory Game</h1>
+        <p>Match all the pairs to win!</p>
+        <button id="start-btn" class="btn primary">Play Game</button>
+      </div>
+    </div>
+
+    <!-- شاشة اللعب -->
+    <div id="game-screen" class="screen">
+      <div class="top-panel">
+        <div class="stat">
+          <span class="label">Time</span>
+          <span id="time-display" class="value">0:00</span>
+        </div>
+        <div class="stat">
+          <span class="label">Moves</span>
+          <span id="moves-display" class="value">0</span>
+        </div>
+        <button id="restart-btn" class="btn danger">Restart</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <!-- شاشة الفوز -->
+    <div id="win-screen" class="screen">
+      <div class="card win-card">
+        <div class="trophy">🏆</div>
+        <h1>You Won! 🎉</h1>
+        <div class="results">
+          <p>Time: <span id="final-time" class="highlight"></span></p>
+          <p>Moves: <span id="final-moves" class="highlight"></span></p>
+        </div>
+        <button id="play-again-btn" class="btn success">Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

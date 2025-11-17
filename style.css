@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: linear-gradient(135deg, #4f46e5, #ec4899, #f97316);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* الحاوية الأساسية */
+.app {
+  width: 100%;
+  max-width: 900px;
+  min-height: 500px;
+  position: relative;
+}
+
+/* الشاشات */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* كروت الواجهة */
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px 24px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  animation: pop-in 0.5s ease;
+}
+
+.start-card .emoji {
+  font-size: 60px;
+  margin-bottom: 16px;
+}
+
+.card h1 {
+  font-size: 32px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.trophy {
+  font-size: 72px;
+  margin-bottom: 16px;
+}
+
+.results p {
+  font-size: 18px;
+  color: #374151;
+  margin: 4px 0;
+}
+
+.highlight {
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+/* أزرار */
+.btn {
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.3);
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+}
+
+.btn.danger {
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.btn.success {
+  background: linear-gradient(90deg, #22c55e, #3b82f6);
+}
+
+/* لوحة المعلومات */
+.top-panel {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+}
+
+.stat {
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+/* شبكة اللعبة */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* الكروت */
+.card-container {
+  aspect-ratio: 1 / 1;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+}
+
+/* ظهر الكرت */
+.card-back {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: white;
+  font-size: 32px;
+}
+
+/* وجه الكرت */
+.card-front {
+  background: #ffffff;
+  transform: rotateY(180deg);
+  font-size: 40px;
+}
+
+.card-front.matched {
+  background: linear-gradient(135deg, #4ade80, #3b82f6);
+  color: #ffffff;
+}
+
+/* أنيميشن بسيط */
+@keyframes pop-in {
+  from {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 18px;
+  }
+  .card h1 {
+    font-size: 26px;
+  }
+  .top-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
